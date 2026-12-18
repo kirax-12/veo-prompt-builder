@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Veo 3 Prompt kirax</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .active-btn {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+        /* Custom scrollbar for better aesthetics */
+        textarea::-webkit-scrollbar, .scrollable-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track, .scrollable-container::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        textarea::-webkit-scrollbar-thumb, .scrollable-container::-webkit-scrollbar-thumb {
+            background-color: #4f46e5;
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+        }
+        .input-label {
+            display: block;
+            text-sm; 
+            font-medium;
+            text-slate-300;
+            margin-bottom: 0.5rem;
+        }
+        .input-field {
+            width: 100%;
+            background-color: #1e293b; /* slate-800 */
+            border: 1px solid #334155; /* slate-700 */
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            color: #cbd5e1; /* slate-300 */
+            transition: all 0.2s;
+        }
+        .input-field:focus {
+            ring: 2px;
+            ring-color: #6366f1; /* indigo-500 */
+            border-color: #6366f1;
+            outline: none;
+        }
+        .toggle-btn {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            border: 1px solid #475569; /* slate-600 */
+            border-radius: 9999px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .toggle-btn:hover {
+            background-color: #334155; /* slate-700 */
+            border-color: #475569; /* slate-600 */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white antialiased">
+
+    <div class="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-indigo-400">Veo Prompt Tools Kirax</h1>
+            <p class="mt-2 text-slate-400 max-w-3xl mx-auto">Bangun narasi video yang kompleks dengan struktur prompt yang detail dan terjemahan otomatis ke Bahasa Inggris.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Input Controls Column -->
+            <div class="flex flex-col gap-5 p-6 bg-slate-800/50 rounded-xl shadow-lg border border-slate-700">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label for="inp-subject" class="input-label">1. Subjek</label><input type="text" id="inp-subject" class="input-field" placeholder="Cth: Seorang astronot"></div>
+                    <div><label for="inp-action" class="input-label">2. Aksi</label><input type="text" id="inp-action" class="input-field" placeholder="Cth: menanam bendera"></div>
+                    <div><label for="inp-expression" class="input-label">3. Ekspresi</label><input type="text" id="inp-expression" class="input-field" placeholder="Cth: penuh kemenangan"></div>
+                    <div><label for="inp-place" class="input-label">4. Tempat</label><input type="text" id="inp-place" class="input-field" placeholder="Cth: di permukaan Mars"></div>
+                </div>
+
+                <div>
+                    <label class="input-label">5. Waktu</label>
+                    <div id="inp-time" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div>
+                    <label class="input-label">6. Gerakan Kamera</label>
+                    <div id="inp-camera" class="flex flex-wrap gap-2 scrollable-container max-h-48 overflow-y-auto pr-2"></div>
+                </div>
+                <div>
+                    <label class="input-label">7. Pencahayaan</label>
+                    <div id="inp-lighting" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div>
+                    <label class="input-label">8. Gaya Video</label>
+                    <div id="inp-style" class="flex flex-wrap gap-2"></div>
+                </div>
+                 <div>
+                    <label class="input-label">9. Suasana Video</label>
+                    <div id="inp-mood" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div><label for="inp-sound" class="input-label">10. Suara atau Musik</label><input type="text" id="inp-sound" class="input-field" placeholder="Cth: musik orkestra epik"></div>
+                <div><label for="inp-spoken" class="input-label">11. Kalimat yang Diucapkan</label><input type="text" id="inp-spoken" class="input-field" placeholder="Cth: Satu langkah kecil untuk manusia..."></div>
+                <div>
+                    <label class="input-label">12. Bahasa Percakapan</label>
+                    <div id="inp-language" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div><label for="inp-details" class="input-label">13. Detail Tambahan</label><textarea id="inp-details" rows="3" class="input-field" placeholder="Cth: Lensa anamorphic, debu merah beterbangan, Bumi terlihat kecil di kejauhan"></textarea></div>
+            </div>
+
+            <!-- Output Column -->
+            <div class="flex flex-col gap-4">
+                 <div>
+                    <label for="output-id" class="input-label">Hasil Prompt (Bahasa Indonesia) - Dapat Diedit</label>
+                    <textarea id="output-id" rows="8" class="input-field h-full" placeholder="Hasil prompt dalam Bahasa Indonesia akan muncul di sini..."></textarea>
+                </div>
+                 <div>
+                    <label for="output-en" class="input-label">Final Prompt (English) - Siap Pakai</label>
+                    <textarea id="output-en" rows="8" class="input-field h-full" readonly placeholder="Final prompt in English will appear here..."></textarea>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                     <button id="generate-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+                        Buat Prompt
+                    </button>
+                    <button id="copy-btn" class="w-full bg-slate-600 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        Salin Prompt Inggris
+                    </button>
+                </div>
+                <div id="copy-notification" class="text-center text-green-400 h-4 mt-2"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- Data for Buttons ---
+        const optionsData = {
+            time: [
+                { id: 'Pagi Hari', en: 'Morning' }, { id: 'Siang Hari', en: 'Daytime' },
+                { id: 'Sore Hari', en: 'Afternoon' }, { id: 'Malam Hari', en: 'Night' },
+                { id: 'Golden Hour', en: 'Golden Hour' }, { id: 'Blue Hour', en: 'Blue Hour' }
+            ],
+            camera: [
+                { id: 'Aerial View (Tampilan Udara)', en: 'Aerial View' }, { id: 'Arc (Gerakan Melengkung)', en: 'Arc' },
+                { id: 'Boom (Gerakan Naik/Turun)', en: 'Boom' }, { id: 'Circle (Gerakan Memutar)', en: 'Circle' },
+                { id: 'Dolly (Gerakan Maju/Mundur)', en: 'Dolly' }, { id: 'Dolly Zoom (Efek Vertigo)', en: 'Dolly Zoom' },
+                { id: 'Dutch Angle (Sudut Miring)', en: 'Dutch Angle' }, { id: 'Eye-Level Shot (Sejajar Mata)', en: 'Eye-Level Shot' },
+                { id: 'Following Shot (Mengikuti Objek)', en: 'Following Shot' }, { id: 'Handheld (Genggam Tangan)', en: 'Handheld' },
+                { id: 'High Angle (Sudut Tinggi)', en: 'High Angle' }, { id: 'Jib (Gerakan Jib)', en: 'Jib' },
+                { id: 'Low Angle (Sudut Rendah)', en: 'Low Angle' }, { id: 'Orbit (Mengorbit Objek)', en: 'Orbit' },
+                { id: 'Pan (Geser Kiri/Kanan)', en: 'Pan' }, { id: 'Pedestal (Naik/Turun Vertikal)', en: 'Pedestal' },
+                { id: 'Pull-Back (Tarik Mundur)', en: 'Pull-Back' }, { id: 'Push-In (Dorong Maju)', en: 'Push-In' },
+                { id: 'Rack Focus (Perpindahan Fokus)', en: 'Rack Focus' }, { id: 'Rise (Naik Perlahan)', en: 'Rise' },
+                { id: 'Roll (Putaran Sumbu Lensa)', en: 'Roll' }, { id: 'Rotation 3D (Rotasi 3D)', en: '3D Rotation' },
+                { id: 'Sequence Shot (Rekaman Beruntun)', en: 'Sequence Shot' }, { id: 'Slow Motion', en: 'Slow Motion' },
+                { id: 'Spin (Berputar Cepat)', en: 'Spin' }, { id: 'Spiral', en: 'Spiral' },
+                { id: 'Steadicam Shot', en: 'Steadicam Shot' }, { id: 'Tilt (Anggukan Atas/Bawah)', en: 'Tilt' },
+                { id: 'Time-lapse', en: 'Time-lapse' }, { id: 'Tracking Shot (Mengikuti Rel)', en: 'Tracking Shot' },
+                { id: 'Truck (Geser Samping)', en: 'Truck' }, { id: 'Whip Pan (Geser Cepat)', en: 'Whip Pan' },
+                { id: 'Zoom In (Perbesar)', en: 'Zoom In' }, { id: 'Zoom Out (Perkecil)', en: 'Zoom Out' }
+            ],
+            lighting: [
+                { id: 'Pencahayaan Sinematik', en: 'Cinematic Lighting' }, { id: 'Cahaya Remang', en: 'Dim Lighting' },
+                { id: 'Pencahayaan Dramatis', en: 'Dramatic Lighting' }, { id: 'Cahaya Neon', en: 'Neon Lighting' },
+                { id: 'Cahaya Lembut', en: 'Soft Lighting' }, { id: 'High-Key', en: 'High-Key Lighting' },
+                { id: 'Low-Key', en: 'Low-Key Lighting' }, { id: 'Backlight (Cahaya Belakang)', en: 'Backlight' }
+            ],
+            style: [
+                { id: 'Hiper-realistis', en: 'Hyperrealistic' }, { id: 'Gaya Anime', en: 'Anime Style' },
+                { id: 'Fantasi', en: 'Fantasy' }, { id: 'Film Hitam Putih', en: 'Black and White Film' },
+                { id: 'Claymation', en: 'Claymation' }, { id: 'Pixel Art', en: 'Pixel Art' },
+                { id: 'Fotografi Profesional', en: 'Professional Photography' }, { id: 'Video 8K', en: '8K Video' },
+                { id: 'Gaya Dokumenter', en: 'Documentary Style' }, { id: 'Rekaman Arsip', en: 'Archival Footage' }
+            ],
+            mood: [
+                { id: 'Epik', en: 'Epic' }, { id: 'Misterius', en: 'Mysterious' },
+                { id: 'Tenang', en: 'Calm' }, { id: 'Bahagia', en: 'Joyful' },
+                { id: 'Menegangkan', en: 'Tense' }, { id: 'Nostalgia', en: 'Nostalgic' },
+                { id: 'Futuristik', en: 'Futuristic' }, { id: 'Mencekam', en: 'Suspenseful' }
+            ],
+            language: [
+                { id: 'Indonesia', en: 'Indonesian' }, { id: 'Inggris', en: 'English' },
+                { id: 'Sunda', en: 'Sundanese' }, { id: 'Jawa', en: 'Javanese' }
+            ]
+        };
+
+        // --- Function to Create Buttons ---
+        function createButtons(containerId, data, isSingleChoice = false) {
+            const container = document.getElementById(containerId);
+            data.forEach(item => {
+                const button = document.createElement('button');
+                button.className = 'toggle-btn';
+                button.textContent = item.id;
+                button.dataset.en = item.en;
+                button.dataset.id = item.id;
+
+                button.addEventListener('click', () => {
+                    if (isSingleChoice) {
+                        // Deselect other buttons in the same group
+                        container.querySelectorAll('.active-btn').forEach(btn => btn.classList.remove('active-btn'));
+                    }
+                    button.classList.toggle('active-btn');
+                });
+                container.appendChild(button);
+            });
+        }
+        
+        // --- Initialize All Buttons ---
+        createButtons('inp-time', optionsData.time, true);
+        createButtons('inp-camera', optionsData.camera);
+        createButtons('inp-lighting', optionsData.lighting);
+        createButtons('inp-style', optionsData.style);
+        createButtons('inp-mood', optionsData.mood);
+        createButtons('inp-language', optionsData.language, true);
+
+        // --- DOM Element Selection ---
+        const inputs = {
+            subject: document.getElementById('inp-subject'),
+            action: document.getElementById('inp-action'),
+            expression: document.getElementById('inp-expression'),
+            place: document.getElementById('inp-place'),
+            sound: document.getElementById('inp-sound'),
+            spoken: document.getElementById('inp-spoken'),
+            details: document.getElementById('inp-details'),
+        };
+        const outputIdEl = document.getElementById('output-id');
+        const outputEnEl = document.getElementById('output-en');
+        const generateBtn = document.getElementById('generate-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyNotification = document.getElementById('copy-notification');
+
+        // --- Core Prompt Generation Logic ---
+        function getSelectedOptions(containerId) {
+            const container = document.getElementById(containerId);
+            const activeButtons = container.querySelectorAll('.active-btn');
+            const selected = { id: [], en: [] };
+            activeButtons.forEach(btn => {
+                selected.id.push(btn.dataset.id);
+                selected.en.push(btn.dataset.en);
+            });
+            return selected;
+        }
+
+        function generatePrompt() {
+            // Get values from text inputs
+            const textValues = {};
+            for (const key in inputs) {
+                textValues[key] = inputs[key].value.trim();
+            }
+
+            // Get values from button groups
+            const time = getSelectedOptions('inp-time');
+            const camera = getSelectedOptions('inp-camera');
+            const lighting = getSelectedOptions('inp-lighting');
+            const style = getSelectedOptions('inp-style');
+            const mood = getSelectedOptions('inp-mood');
+            const language = getSelectedOptions('inp-language');
+
+            // --- Construct Indonesian Prompt ---
+            let promptId = `${style.id.join(', ')}. `;
+            if(mood.id.length > 0) promptId += `Suasana ${mood.id.join(', ')}. `;
+            
+            promptId += `Sebuah video menampilkan seorang ${textValues.subject || '[subjek]'} yang sedang ${textValues.action || '[aksi]'}`;
+            if(textValues.expression) promptId += ` dengan ekspresi ${textValues.expression}`;
+            promptId += `.`;
+
+            promptId += ` Adegan ini berlatar di ${textValues.place || '[tempat]'}`;
+            if(time.id.length > 0) promptId += ` pada ${time.id.join(', ')}`;
+            promptId += `. `;
+            
+            if(camera.id.length > 0) promptId += `Kamera bergerak menggunakan teknik: ${camera.id.join(', ')}. `;
+            if(lighting.id.length > 0) promptId += `Pencahayaan ${lighting.id.join(', ')} menonjolkan detail adegan. `;
+
+            if(textValues.sound) promptId += `Diiringi oleh suara ${textValues.sound}. `;
+            if(textValues.spoken) {
+                promptId += `${textValues.subject || 'Subjek'} berkata, "${textValues.spoken}"`;
+                if(language.id.length > 0) promptId += ` dalam Bahasa ${language.id[0]}`;
+                promptId += `. `;
+            }
+            if(textValues.details) promptId += `Detail tambahan: ${textValues.details}.`;
+            
+            outputIdEl.value = promptId.replace(/  +/g, ' ').trim();
+
+
+            // --- Construct English Prompt ---
+            let promptEn = `${style.en.join(', ')}. `;
+            if(mood.en.length > 0) promptEn += `${mood.en.join(', ')} mood. `;
+            
+            promptEn += `A video showing a ${textValues.subject || '[subject]'} who is ${textValues.action || '[action]'}`;
+            if(textValues.expression) promptEn += ` with a ${textValues.expression} expression`;
+            promptEn += `.`;
+
+            promptEn += ` The scene is set in/on ${textValues.place || '[place]'}`;
+            if(time.en.length > 0) promptEn += ` during the ${time.en.join(', ')}`;
+            promptEn += `. `;
+            
+            if(camera.en.length > 0) promptEn += `The camera moves using the following techniques: ${camera.en.join(', ')}. `;
+            if(lighting.en.length > 0) promptEn += `${lighting.en.join(', ')} highlights the scene's details. `;
+
+            if(textValues.sound) promptEn += `Accompanied by the sound of ${textValues.sound}. `;
+            if(textValues.spoken) {
+                // IMPORTANT: Spoken line is NOT translated
+                promptEn += `The subject says, "${textValues.spoken}"`;
+                if(language.en.length > 0) promptEn += ` in ${language.en[0]}`;
+                promptEn += `. `;
+            }
+            if(textValues.details) promptEn += `Additional details: ${textValues.details}.`;
+            
+            outputEnEl.value = promptEn.replace(/  +/g, ' ').trim();
+        }
+
+        // --- Clipboard and Notification Logic ---
+        function copyPrompt() {
+            const textToCopy = outputEnEl.value;
+            if (!textToCopy) {
+                copyNotification.textContent = 'Buat prompt terlebih dahulu!';
+                copyNotification.style.color = '#f87171'; // red-400
+                setTimeout(() => copyNotification.textContent = '', 2000);
+                return;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.textContent = 'Tersalin!';
+                copyNotification.textContent = 'Prompt Inggris berhasil disalin!';
+                copyNotification.style.color = '#4ade80'; // green-400
+
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyNotification.textContent = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                copyNotification.textContent = 'Gagal menyalin ke clipboard.';
+                copyNotification.style.color = '#f87171'; // red-400
+                setTimeout(() => copyNotification.textContent = '', 2000);
+            });
+        }
+
+        // --- Event Listeners ---
+        generateBtn.addEventListener('click', generatePrompt);
+        copyBtn.addEventListener('click', copyPrompt);
+    });
+    </script>
+</body>
+</html>
